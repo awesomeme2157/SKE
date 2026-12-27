@@ -111,12 +111,12 @@ Changing a public email link does **not** change where form submissions are sent
 
 The form sends JSON to `/api/enquiry`. The server validates it and sends a plain-text email using Resend. The visitor's email is set as the reply-to address. Submissions are not stored in a database or an application dashboard.
 
-Required server-side settings:
+Required server-side settings (separate multiple recipient addresses with commas):
 
 ```dotenv
 RESEND_API_KEY=
 ENQUIRY_FROM_EMAIL=
-ENQUIRY_TO_EMAIL=
+ENQUIRY_TO_EMAIL=skesanjay9@gmail.com,slmkabin@yahoo.co.in
 ```
 
 Use `.env.local` for local development and your hosting provider's environment settings for deployment. Never commit API keys or prefix these settings with `NEXT_PUBLIC_`. The repository includes a safe [`.env.example`](.env.example) template; `.env.local` is ignored by Git and must be configured separately on another computer.

@@ -54,8 +54,13 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ENQUIRY_FROM_EMAIL;
-  const to = process.env.ENQUIRY_TO_EMAIL;
-  if (!apiKey || !from || !to) return Response.json({ error: unavailable }, { status: 503 });
+  const to = [...new Set((process.env.ENQUIRY_TO_EMAIL ?? "")
+    .split(",")
+    .map((email) => email.trim())
+    .filter(Boolean))];
+  if (!apiKey || !from || !to.length || to.some((email) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+    return Response.json({ error: unavailable }, { status: 503 });
+  }
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -63,7 +68,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
-        to: [to],
+        to,
         reply_to: fields.email,
         subject: "New website enquiry — Shree Krishnna Enterprises",
         text: `Name: ${fields.name}\nCompany: ${fields.company || "Not provided"}\nEmail: ${fields.email}\nPhone: ${fields.phone || "Not provided"}\nProduct / service: ${fields.product || "General enquiry"}\n\nMessage:\n${fields.message}`,

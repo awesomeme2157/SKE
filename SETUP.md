@@ -103,12 +103,12 @@ Replace the key and recipient with real values. The test sender `onboarding@rese
 ```dotenv
 RESEND_API_KEY=re_replace_with_your_actual_key
 ENQUIRY_FROM_EMAIL=website@your-verified-domain.example
-ENQUIRY_TO_EMAIL=skesanjay9@gmail.com
+ENQUIRY_TO_EMAIL=skesanjay9@gmail.com,slmkabin@yahoo.co.in
 ```
 
 The sender above is illustrative. Use the exact domain you verified. Verification means adding Resend's requested DNS records at the provider managing that domain's DNS. It is separate from moving the website to new hosting. See [Resend's domain guide](https://resend.com/docs/dashboard/domains/introduction).
 
-`ENQUIRY_TO_EMAIL` currently accepts one recipient address. It can differ from the public email links shown on the page.
+`ENQUIRY_TO_EMAIL` accepts one address or multiple addresses separated by commas. Every enquiry is sent to all configured recipients. These can differ from the public email links shown on the page. On Vercel, update this variable in the project environment settings and redeploy for the change to take effect.
 
 ### 3. Restart and test
 
