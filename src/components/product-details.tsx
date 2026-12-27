@@ -67,8 +67,8 @@ export function ProductDetails({ product, order, onClose }: {
             <button type="button" className="product-row-close" aria-label="Close product details" onClick={close}>×</button>
           </div>
           <div className="product-detail-body">
-            <div className="product-detail-columns">
-              <div><h4>Product range</h4><ul>{product.range.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <div className={`product-detail-columns${product.range.length > 8 ? " product-detail-columns-expanded" : ""}`}>
+              <div><h4>Product range</h4><ul className="product-range-list">{product.range.map((item) => <li key={item} className={product.name === "Statex" && item === "Evenness Tester" ? "product-range-column-start" : undefined}>{item}</li>)}</ul></div>
               <div><h4>Applications</h4><ul>{product.applications.map((item) => <li key={item}>{item}</li>)}</ul></div>
             </div>
             <p className="product-availability">Contact our team to confirm the suitable model, specifications, and availability.</p>

@@ -3,6 +3,7 @@ export type ProductCategory =
   | 'Components'
   | 'Spares'
   | 'Material handling'
+  | 'Testing instruments'
   | 'Services';
 
 export type Product = {
@@ -199,6 +200,29 @@ export const products: Product[] = [
     applications: [
       'Yarn winding and handling',
       'Yarn dyeing and package handling',
+    ],
+  },
+  {
+    name: 'Statex',
+    image: 'statex_logo.jpg',
+    category: 'Testing instruments',
+    description:
+      'Cotton fibre and yarn testing for textile quality control.',
+    range: [
+      'High Volume Instrument',
+      'Trash Separator',
+      'Fibre Fineness Tester',
+      'Fibre Bundle Strength Tester',
+      'Moisture Meter',
+      'Evenness Tester',
+      'Single Yarn Strength Tester',
+      'CSP Tester, Twist Tester',
+      'Hairiness Tester',
+      'Electronic Lea Strength Tester',
+    ],
+    applications: [
+      'Testing cotton fibre properties',
+      'Measuring yarn quality',
     ],
   },
 ];
